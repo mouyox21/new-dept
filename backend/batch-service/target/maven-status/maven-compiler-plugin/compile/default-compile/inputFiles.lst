@@ -1,0 +1,14 @@
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\BatchApplication.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\config\DroolsConfig.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\config\jobs\SegmentationJobConfig.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\config\jobs\SlaMonitoringJobConfig.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\config\RedisConfig.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\controller\BatchJobController.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\entity\Credit.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\entity\Dossier.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\entity\Personne.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\entity\Segment.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\repository\DossierRepository.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\repository\SegmentRepository.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\batch\scheduler\BatchJobScheduler.java
+C:\Users\HP\Desktop\projet\new Dept\backend\batch-service\src\main\java\com\debtcollector\bff\module\workflow\rules\SegmentationFact.java

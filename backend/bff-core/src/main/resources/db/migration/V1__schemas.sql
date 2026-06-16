@@ -1,0 +1,9 @@
+-- Create all schemas
+CREATE SCHEMA IF NOT EXISTS client_mgmt;
+CREATE SCHEMA IF NOT EXISTS dossier_mgmt;
+CREATE SCHEMA IF NOT EXISTS ops_mgmt;
+CREATE SCHEMA IF NOT EXISTS scoring_mgmt;
+CREATE SCHEMA IF NOT EXISTS workflow_mgmt;
+CREATE SCHEMA IF NOT EXISTS reclamation_mgmt;
+CREATE SCHEMA IF NOT EXISTS referentiel_mgmt;
+CREATE SCHEMA IF NOT EXISTS audit_mgmt;

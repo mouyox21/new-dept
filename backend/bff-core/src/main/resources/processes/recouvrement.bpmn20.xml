@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="DebtCollector">
+
+  <process id="recouvrementProcess" name="Processus de Recouvrement" isExecutable="true">
+
+    <startEvent id="startEvent" name="Début Recouvrement" />
+
+    <sequenceFlow id="flow1" sourceRef="startEvent" targetRef="serviceScoring" />
+
+    <serviceTask id="serviceScoring" name="Évaluation du Score"
+                 flowable:class="com.debtcollector.bff.module.workflow.delegate.ScoringDelegate" />
+
+    <sequenceFlow id="flow2" sourceRef="serviceScoring" targetRef="gatewayRisk" />
+
+    <exclusiveGateway id="gatewayRisk" name="Orientation par Risque" default="flowToAssignment" />
+
+    <sequenceFlow id="flowAmiableDirect" name="Risque Faible" sourceRef="gatewayRisk" targetRef="amiableTask">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${riskClass == 'FAIBLE'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <sequenceFlow id="flowToAssignment" name="Risque Moyen/Fort" sourceRef="gatewayRisk" targetRef="serviceAssignment" />
+
+    <serviceTask id="serviceAssignment" name="Assignation Auto Agent"
+                 flowable:class="com.debtcollector.bff.module.workflow.delegate.AssignAgentDelegate" />
+
+    <sequenceFlow id="flow3" sourceRef="serviceAssignment" targetRef="amiableTask" />
+
+    <userTask id="amiableTask" name="Recouvrement Amiable" flowable:candidateGroups="AGENTS" />
+
+    <boundaryEvent id="timerEscalation" name="Délai 15 Jours" attachedToRef="amiableTask" cancelActivity="true">
+      <timerEventDefinition>
+        <timeDuration>P15D</timeDuration>
+      </timerEventDefinition>
+    </boundaryEvent>
+
+    <sequenceFlow id="flowEscalation" sourceRef="timerEscalation" targetRef="contentieuxTask" />
+
+    <sequenceFlow id="flow4" sourceRef="amiableTask" targetRef="gatewayResolution" />
+
+    <exclusiveGateway id="gatewayResolution" name="Dossier Résolu ?" default="flowToEnd" />
+
+    <sequenceFlow id="flowToContentieux" name="Échec Amiable" sourceRef="gatewayResolution" targetRef="contentieuxTask">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${status == 'ECHOUE'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <sequenceFlow id="flowToEnd" name="Succès Amiable" sourceRef="gatewayResolution" targetRef="endEvent" />
+
+    <userTask id="contentieuxTask" name="Recouvrement Contentieux" flowable:candidateGroups="SUPERVISEURS" />
+
+    <sequenceFlow id="flow5" sourceRef="contentieuxTask" targetRef="endEvent" />
+
+    <endEvent id="endEvent" name="Fin Recouvrement" />
+
+  </process>
+
+</definitions>

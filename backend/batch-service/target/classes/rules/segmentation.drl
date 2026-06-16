@@ -1,0 +1,76 @@
+package com.debtcollector.bff.rules;
+
+import com.debtcollector.bff.module.workflow.rules.SegmentationFact;
+import java.math.BigDecimal;
+
+rule "1. Retail Light Segment"
+    when
+        fact : SegmentationFact(typePersonne == "PHYSIQUE", solde.doubleValue() < 50000.0, segmentCode == null)
+    then
+        fact.setSegmentCode("RETAIL_LIGHT");
+        fact.appendLog("Segmenté comme RETAIL_LIGHT (Solde < 50k)");
+        update(fact);
+end
+
+rule "2. Retail High Segment"
+    when
+        fact : SegmentationFact(typePersonne == "PHYSIQUE", solde.doubleValue() >= 50000.0, segmentCode == null)
+    then
+        fact.setSegmentCode("RETAIL_HIGH");
+        fact.appendLog("Segmenté comme RETAIL_HIGH (Solde >= 50k)");
+        update(fact);
+end
+
+rule "3. Corp Small Segment"
+    when
+        fact : SegmentationFact(typePersonne == "MORALE", solde.doubleValue() < 200000.0, segmentCode == null)
+    then
+        fact.setSegmentCode("CORP_SMALL");
+        fact.appendLog("Segmenté comme CORP_SMALL (Solde < 200k)");
+        update(fact);
+end
+
+rule "4. Corp Large Segment"
+    when
+        fact : SegmentationFact(typePersonne == "MORALE", solde.doubleValue() >= 200000.0, segmentCode == null)
+    then
+        fact.setSegmentCode("CORP_LARGE");
+        fact.appendLog("Segmenté comme CORP_LARGE (Solde >= 200k)");
+        update(fact);
+end
+
+rule "5. Basse Priorite"
+    when
+        fact : SegmentationFact(echeancesImpayees <= 2, priorite == null)
+    then
+        fact.setPriorite("BASSE");
+        fact.appendLog("Priorité BASSE (échéances <= 2)");
+        update(fact);
+end
+
+rule "6. Haute Priorite"
+    when
+        fact : SegmentationFact(echeancesImpayees > 2, echeancesImpayees <= 5, priorite == null)
+    then
+        fact.setPriorite("HAUTE");
+        fact.appendLog("Priorité HAUTE (échéances entre 3 et 5)");
+        update(fact);
+end
+
+rule "7. Critique Priorite"
+    when
+        fact : SegmentationFact((echeancesImpayees > 5 || delaiJours > 180), priorite != "CRITIQUE")
+    then
+        fact.setPriorite("CRITIQUE");
+        fact.appendLog("Priorité élevée à CRITIQUE (échéances > 5 ou retard > 180j)");
+        update(fact);
+end
+
+rule "8. Drapeau Critique"
+    when
+        fact : SegmentationFact(critique == false, (riskClass == "CRITIQUE" || priorite == "CRITIQUE"))
+    then
+        fact.setCritique(true);
+        fact.appendLog("Drapeau Critique activé (Classe de risque ou priorité Critique)");
+        update(fact);
+end

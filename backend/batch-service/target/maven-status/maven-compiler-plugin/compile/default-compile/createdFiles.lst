@@ -1,0 +1,14 @@
+com\debtcollector\batch\entity\Dossier.class
+com\debtcollector\batch\entity\Credit.class
+com\debtcollector\batch\config\jobs\SlaMonitoringJobConfig.class
+com\debtcollector\batch\config\RedisConfig.class
+com\debtcollector\batch\BatchApplication.class
+com\debtcollector\batch\entity\Segment.class
+com\debtcollector\batch\repository\DossierRepository.class
+com\debtcollector\batch\config\DroolsConfig.class
+com\debtcollector\batch\config\jobs\SegmentationJobConfig.class
+com\debtcollector\batch\entity\Personne.class
+com\debtcollector\bff\module\workflow\rules\SegmentationFact.class
+com\debtcollector\batch\scheduler\BatchJobScheduler.class
+com\debtcollector\batch\controller\BatchJobController.class
+com\debtcollector\batch\repository\SegmentRepository.class
